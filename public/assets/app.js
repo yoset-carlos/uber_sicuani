@@ -1103,6 +1103,11 @@ function render(force = false) {
   const admin = state.user?.rol === "administrador";
   document.body.dataset.screen = logged ? "app" : "auth";
   document.body.dataset.view = logged ? (admin ? "admin" : state.view) : state.auth;
+  const guideOpen = logged && state.view === "guide";
+  document.body.dataset.guide = guideOpen ? "open" : "closed";
+  const guideFrame = $("#guide-frame");
+  guideFrame.hidden = !guideOpen;
+  if (guideOpen && !guideFrame.getAttribute("src")) guideFrame.src = "/como-funciona";
   $("#navigation").hidden = !logged;
   $('#navigation [data-view="history"]').hidden = admin;
   $('#navigation [data-view="account"]').hidden = false;

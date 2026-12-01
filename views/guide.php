@@ -13,7 +13,7 @@
 </head>
 <body>
   <a class="skip" href="#contenido">Ir al contenido</a>
-  <header class="site-header"><a class="brand" href="/" aria-label="Uber Sicuani, inicio"><img class="brand-logo" src="/assets/logo.png" alt="Uber Sicuani" width="120" height="45"></a><a class="button small" href="/">Ir al sistema <span aria-hidden="true">↗</span></a></header>
+  <header class="site-header"><a class="brand" href="/" target="_top" aria-label="Uber Sicuani, inicio"><img class="brand-logo" src="/assets/logo.png" alt="Uber Sicuani" width="120" height="45"></a><a class="button small" href="/" target="_top">Ir al sistema <span aria-hidden="true">↗</span></a></header>
   <main id="contenido">
     <section class="hero" aria-labelledby="titulo">
       <div><p class="eyebrow">GUÍA DEL SISTEMA</p><h1 id="titulo">De la solicitud<br>al destino.</h1><p class="intro">Conoce cada paso del viaje y lo que hace cada persona: pasajero, chofer y administrador.</p><div class="hero-actions"><a class="button" href="#pasajero">Quiero viajar <span aria-hidden="true">↓</span></a><a class="text-link" href="#conductor">Soy chofer <span aria-hidden="true">↗</span></a></div><p class="demo">Proyecto académico en Sicuani, Cusco. Los viajes y pagos son simulados.</p></div>
@@ -21,7 +21,7 @@
     </section>
     <nav class="section-nav" aria-label="Secciones de la guía"><a href="#pasajero">01 · Pasajero</a><a href="#conductor">02 · Chofer</a><a href="#administrador">03 · Administrador</a><a href="#preguntas">Preguntas frecuentes</a></nav>
     <section class="role-section" id="pasajero" aria-labelledby="titulo-pasajero">
-      <div class="section-heading"><p class="eyebrow">01 / PASAJERO</p><h2 id="titulo-pasajero">Tú eliges<br>con quién viajar.</h2><p>Compara las propuestas disponibles y acuerda el precio antes de empezar.</p><a class="text-link" href="/">Entrar o crear mi cuenta <span aria-hidden="true">↗</span></a></div>
+      <div class="section-heading"><p class="eyebrow">01 / PASAJERO</p><h2 id="titulo-pasajero">Tú eliges<br>con quién viajar.</h2><p>Compara las propuestas disponibles y acuerda el precio antes de empezar.</p><a class="text-link" href="/" target="_top">Entrar o crear mi cuenta <span aria-hidden="true">↗</span></a></div>
       <ol class="steps"><li><h3>Crea tu cuenta</h3><p>En la pantalla de acceso, pulsa <strong>Crear una cuenta</strong> y elige Pasajero. Completa nombre, celular, usuario y contraseña. Al registrarte, puedes ingresar sin aprobación.</p></li><li><h3>Marca recogida y destino</h3><p>Busca un lugar, selecciónalo en el mapa o usa el GPS para la recogida. Añade referencias si necesitas precisar la ubicación y envía tu solicitud.</p></li><li><h3>Compara y negocia</h3><p>Recibe propuestas de distintos choferes con su precio y vehículo. Puedes aceptar, rechazar o proponer otro importe. Si haces una contrapropuesta, el chofer debe responder para llegar a un acuerdo.</p></li><li><h3>Confirma y realiza el viaje</h3><p>Al aceptarse una propuesta, queda confirmado un solo chofer y se liberan los demás. El chofer elegido inicia el viaje y lo finaliza al llegar al destino.</p></li><li><h3>Consulta tu actividad</h3><p>Revisa tus viajes en <strong>Actividad</strong>. Al finalizar, el pago queda pendiente hasta que el chofer lo registre como Efectivo o Yape simulado.</p></li></ol>
     </section>
     <section class="role-section" id="conductor" aria-labelledby="titulo-conductor">
@@ -37,8 +37,8 @@
       <details><summary>¿Se cobra dinero real?</summary><p>No. Es una aplicación académica de viajes simulados. Efectivo y Yape son registros de demostración: el sistema no procesa cobros ni transferencias.</p></details>
       <details><summary>¿Puedo tener varios viajes al mismo tiempo?</summary><p>Cada usuario puede tener un solo viaje activo. Un chofer participa en una solicitud a la vez mientras prepara su precio o espera una respuesta. Esto no impide que otros choferes propongan para la misma solicitud.</p></details>
     </div></section>
-    <section class="closing"><div><p class="eyebrow">YA CONOCES EL RECORRIDO</p><h2>Tu próximo paso empieza aquí.</h2></div><a class="button" href="/">Abrir el sistema <span aria-hidden="true">↗</span></a></section>
+    <section class="closing"><div><p class="eyebrow">YA CONOCES EL RECORRIDO</p><h2>Tu próximo paso empieza aquí.</h2></div><a class="button" href="/" target="_top">Abrir el sistema <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer><a class="brand" href="/" aria-label="Uber Sicuani, inicio"><img class="brand-logo" src="/assets/logo.png" alt="Uber Sicuani" width="100" height="38"></a><p>Proyecto académico · Viajes y pagos simulados</p><a href="#titulo">Volver arriba ↑</a></footer>
+  <footer><a class="brand" href="/" target="_top" aria-label="Uber Sicuani, inicio"><img class="brand-logo" src="/assets/logo.png" alt="Uber Sicuani" width="100" height="38"></a><p>Proyecto académico · Viajes y pagos simulados</p><a href="#titulo">Volver arriba ↑</a></footer>
 </body>
 </html>

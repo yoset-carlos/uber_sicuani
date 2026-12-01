@@ -44,10 +44,11 @@
         <div id="panel-scroll" class="panel-scroll"><div id="panel-content"><p class="muted loading">Preparando tu próximo viaje…</p></div></div>
       </section>
     </main>
+    <iframe id="guide-frame" title="Guía del sistema" hidden></iframe>
     <nav aria-label="Navegación principal" id="navigation" class="tabbar" hidden>
       <button type="button" class="tab" data-view="home"><span class="pill" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="tab-label" id="home-label">Viajar</span></button>
       <button type="button" class="tab" data-view="history"><span class="pill" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="tab-label">Actividad</span></button>
-      <a class="tab" href="/como-funciona"><span class="pill" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5"/><path d="M12 17h.01"/></svg><span class="tab-label">Guía</span></a>
+      <button type="button" class="tab" data-view="guide"><span class="pill" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5"/><path d="M12 17h.01"/></svg><span class="tab-label">Guía</span></button>
       <button type="button" class="tab" data-view="account"><span class="pill" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="tab-label">Cuenta</span></button>
     </nav>
     <footer class="footer"><span>Hecho para moverse por Sicuani.</span><span>Proyecto académico · Sin cobros reales</span></footer>
