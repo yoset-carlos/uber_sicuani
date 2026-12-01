@@ -2691,3 +2691,27 @@ body[data-view="chat"] .map-wrap { visibility: hidden; }
 .review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .review-actions button:only-child { grid-column: 1 / -1; }
 @media (max-width: 380px) { .review-card { padding: 16px; } .review-header { flex-wrap: wrap; } .review-actions { grid-template-columns: 1fr; } }
+
+/* Acceso adaptable a pantallas estrechas y de poca altura. */
+body[data-screen="auth"] .panel { width: 100%; min-width: 0; }
+body[data-screen="auth"] .panel-scroll {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+body[data-screen="auth"] .auth-hero { height: clamp(150px, 28dvh, 260px); }
+body[data-screen="auth"] .auth-card,
+body[data-screen="auth"] .field,
+body[data-screen="auth"] .phone-row input { min-width: 0; }
+@media (max-width: 360px) {
+  body[data-screen="auth"] .auth-card { padding: 20px 16px; }
+  body[data-screen="auth"] .segments { grid-template-columns: 1fr; }
+  body[data-screen="auth"] .two-cols { grid-template-columns: 1fr; }
+  body[data-screen="auth"] .button-row { flex-wrap: wrap; }
+  body[data-screen="auth"] .button-row .primary { min-width: 140px; }
+}
+@media (max-height: 600px) {
+  body[data-screen="auth"] .auth-hero { height: 150px; }
+  body[data-screen="auth"] .auth-logo { width: 72px; height: 72px; }
+  body[data-screen="auth"] .auth-logo img { width: 52px; height: 52px; }
+}
