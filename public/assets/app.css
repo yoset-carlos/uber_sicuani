@@ -2649,3 +2649,25 @@ body[data-view="chat"] .map-wrap { visibility: hidden; }
   .route-card .route-symbol { width: 10px; height: 10px; border-radius: 5px; background: #3A4FE6; border: 0; box-shadow: none; }
   .route-card .route-symbol.destination { border-radius: 2px; background: #1C1647; }
 }
+.driver-ratings { margin-top: 12px; padding: 22px; border: var(--glass-border); border-radius: 24px; background: rgba(255,255,255,.48); box-shadow: var(--glass-shadow-sm); }
+.driver-ratings-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.driver-ratings-header h2 { margin: 2px 0 3px; font-size: 1.3rem; letter-spacing: -.035em; }
+.driver-ratings-header p { margin: 0; color: var(--muted); font-size: .83rem; }
+.driver-ratings-header .driver-ratings-kicker { color: var(--purple-text); font-size: .65rem; font-weight: 800; letter-spacing: .1em; }
+.driver-ratings-total { flex: none; padding: 6px 10px; border-radius: 999px; color: var(--purple-text); background: var(--purple-chip); font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.driver-rating-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.driver-rating-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 0; padding: 15px; border: var(--glass-border); border-radius: 18px; background: var(--glass-bg-solid); box-shadow: var(--glass-shadow-sm); }
+.driver-rating-identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.driver-rating-avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 15px; background: var(--avatar-gradient); color: #fff; font-size: .83rem; font-weight: 800; }
+.driver-rating-person { min-width: 0; }
+.driver-rating-person h3 { margin: 0; overflow-wrap: anywhere; font-size: .94rem; line-height: 1.3; }
+.driver-rating-person p { margin: 4px 0 0; color: var(--muted); font-size: .75rem; }
+.driver-rating-score { display: grid; justify-items: end; gap: 2px; flex: none; color: var(--yellow-text); text-align: right; }
+.driver-rating-number { display: flex; align-items: center; gap: 4px; font-size: 1.15rem; line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; }
+.driver-rating-number .ico { width: 17px; height: 17px; color: #d48c00; }
+.driver-rating-outof { font-size: .7rem; font-weight: 600; color: var(--muted); }
+.driver-rating-count { color: var(--muted); font-size: .7rem; }
+.driver-rating-score.unrated { color: var(--muted-soft); }
+.driver-ratings-empty { padding: 20px; border-radius: 18px; background: var(--glass-bg-solid); }
+.driver-ratings-empty p { margin: 6px 0 0; color: var(--muted); font-size: .84rem; }
+@media (max-width: 380px) { .driver-ratings { padding: 16px; } .driver-rating-card { padding: 12px; } .driver-ratings-header { flex-wrap: wrap; } }
