@@ -482,3 +482,7 @@ footer {
     padding: 36px 24px;
   }
 }
+
+@media (max-width: 800px) {
+  body.embedded-guide { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+}

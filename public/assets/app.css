@@ -2696,5 +2696,5 @@ body[data-view="chat"] .map-wrap { visibility: hidden; }
 #guide-frame { position: fixed; inset: 65px 0 0; width: 100%; height: calc(100% - 65px); border: 0; z-index: 690; background: #f4e7ff; }
 #guide-frame[hidden] { display: none; }
 @media (max-width: 800px) {
-  #guide-frame { inset: 0 0 calc(100px + env(safe-area-inset-bottom)); height: calc(100% - 100px - env(safe-area-inset-bottom)); }
+  #guide-frame { inset: 0; height: 100%; }
 }

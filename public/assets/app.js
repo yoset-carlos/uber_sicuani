@@ -1107,7 +1107,7 @@ function render(force = false) {
   document.body.dataset.guide = guideOpen ? "open" : "closed";
   const guideFrame = $("#guide-frame");
   guideFrame.hidden = !guideOpen;
-  if (guideOpen && !guideFrame.getAttribute("src")) guideFrame.src = "/como-funciona";
+  if (guideOpen && !guideFrame.getAttribute("src")) guideFrame.src = "/como-funciona?integrada=1";
   $("#navigation").hidden = !logged;
   $('#navigation [data-view="history"]').hidden = admin;
   $('#navigation [data-view="account"]').hidden = false;

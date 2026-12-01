@@ -11,7 +11,7 @@
   <link rel="preload" href="/assets/vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/guide.css?v=<?= substr(hash_file('sha256', dirname(__DIR__).'/public/assets/guide.css'),0,12) ?>">
 </head>
-<body>
+<body<?= isset($_GET['integrada']) ? ' class="embedded-guide"' : '' ?>>
   <a class="skip" href="#contenido">Ir al contenido</a>
   <header class="site-header"><a class="brand" href="/" target="_top" aria-label="Uber Sicuani, inicio"><img class="brand-logo" src="/assets/logo.png" alt="Uber Sicuani" width="120" height="45"></a><a class="button small" href="/" target="_top">Ir al sistema <span aria-hidden="true">↗</span></a></header>
   <main id="contenido">
