@@ -29,6 +29,28 @@ $free=fn($uid)=>!$store->redis->exists($store->prefix.'activo:'.$uid);
 $cancel=['motivo'=>'cambio_de_planes','comentario'=>'Prueba'];
 try {
  [$id,$p,$d1,$d2,$d3]=$scenario();
+ $act($d1,'reservar',$id); $act($d2,'reservar',$id);
+ $a=$act($d1,'ofertar',$id,['importe'=>1000])['oferta']; $b=$act($d2,'ofertar',$id,['importe'=>1200])['oferta'];
+ rejects(fn()=>$act($d1,'contraofertar-todos',$id,['importe'=>800]),'PERMISO','Solo el pasajero puede enviar contraoferta general');
+ $nonce=nonce(); $offers=$act($p,'contraofertar-todos',$id,['importe'=>800],$nonce)['ofertas'];
+ check(count($offers)===2 && count(array_filter($offers,fn($o)=>$o['importe']===800 && $o['autor']===$p && $o['general']===true))===2,'La contraoferta general llega a ambas propuestas');
+ check(array_column($act($p,'contraofertar-todos',$id,['importe'=>800],$nonce)['ofertas'],'id')===array_column($offers,'id'),'El reintento general no duplica ofertas');
+ $byDriver=[]; foreach($offers as $offer) $byDriver[$offer['conductor']]=$offer;
+ check($byDriver[$d1]['vence']===$a['vence'] && $byDriver[$d2]['vence']===$b['vence'],'La contraoferta general conserva los plazos');
+ $act($d3,'reservar',$id); $late=$act($d3,'ofertar',$id,['importe'=>1500])['oferta'];
+ check($late['autor']===$d3 && $late['importe']===1500,'Los conductores posteriores no reciben la contraoferta anterior');
+ $workers=[];
+ foreach([$d1,$d2] as $driver) {
+  $pipes=[];$proc=proc_open([PHP_BINARY,__DIR__.'/worker.php',$store->prefix,$driver,$id,'aceptar-oferta',json_encode(['oferta_id'=>$byDriver[$driver]['id']])],[1=>['pipe','w'],2=>['pipe','w']],$pipes);
+  $workers[]=[$proc,$pipes];
+ }
+ $results=[];foreach($workers as [$proc,$pipes]){$results[]=stream_get_contents($pipes[1]);$err=stream_get_contents($pipes[2]);fclose($pipes[1]);fclose($pipes[2]);if(proc_close($proc)!==0)throw new RuntimeException($err);}
+ $chosen=$journeys->get($p,$id);
+ check(count(array_filter($results,fn($r)=>$r==='won'))===1 && $chosen['precio']===800,'La primera aceptación simultánea confirma un solo conductor al precio propuesto');
+ check($free($d3),'La confirmación libera a los otros participantes');
+ $act($p,'cancelar',$id,$cancel);
+
+ [$id,$p,$d1,$d2,$d3]=$scenario();
  $act($d1,'reservar',$id);$act($d2,'reservar',$id);
  check($journeys->pending($d3)[0]['id']===$id,'Preparar dos precios no oculta la solicitud a un tercer chofer');
  $request=nonce();$a=$act($d1,'ofertar',$id,['importe'=>1000],$request)['oferta'];

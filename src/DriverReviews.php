@@ -18,6 +18,20 @@ final class DriverReviews
         usort($out,fn($a,$b)=>(int)$a['id']<=>(int)$b['id']);
         return $out;
     }
+    public function ranking(): array {
+        $cursor='0'; $out=[];
+        do {
+            [$cursor,$keys]=$this->store->redis->scan($cursor,['match'=>$this->store->prefix.'usuario:*','count'=>200]);
+            foreach ($keys as $key) {
+                if (!preg_match('/^'.preg_quote($this->store->prefix,'/').'usuario:([1-9]\d*)$/D',$key,$m)) continue;
+                $u=$this->store->user($m[1]);
+                if (($u['rol']??'')!=='conductor') continue;
+                $out[]=array_intersect_key($u,array_flip(['id','nombre']))+Ratings::stats($this->store,$m[1]);
+            }
+        } while ((string)$cursor!=='0');
+        usort($out,static fn($a,$b)=>($a['promedio']===null)<=>($b['promedio']===null) ?: ($b['promedio']??0)<=>($a['promedio']??0) ?: (int)$a['id']<=>(int)$b['id']);
+        return $out;
+    }
     public function decide(string $id,string $action,string $reason,string $actor): void {
         if (!preg_match('/^[1-9]\d*$/D',$id) || !in_array($action,['aprobar','rechazar'],true)) throw new ApiError('DATOS_INVALIDOS','Selecciona una solicitud válida.',422);
         $reason=trim($reason);

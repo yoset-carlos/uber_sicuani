@@ -119,6 +119,23 @@ elseif action=='ofertar' then
   entry.oferta={id=tostring(redis.call('INCR',p..'contador:ofertas')),conductor=uid,autor=uid,importe=input.importe,creado=now,vence=now+300,estado='pendiente'}
   entry.estado='ofertado'; writeOffer(entry)
   event(j,'pendiente','pendiente',action,entry.oferta.id)
+elseif action=='contraofertar-todos' then
+  if uid~=j.pasajero then return fail('PERMISO') end
+  if j.estado~='pendiente' then return fail('ESTADO') end
+  local eligible={}
+  for driver,e in pairs(j.participaciones) do
+    if e.estado=='ofertado' and e.oferta.estado=='pendiente' then table.insert(eligible,e) end
+  end
+  if #eligible==0 then return fail('ESTADO') end
+  -- Validate every destination key before making any changes.
+  local nextid=tonumber(redis.call('GET',p..'contador:ofertas') or '0')
+  for i=1,#eligible do typed(p..'oferta:'..tostring(nextid+i),'hash') end
+  for _,e in ipairs(eligible) do
+    local deadline=e.oferta.vence
+    e.oferta.estado='contraofertada'; writeOffer(e)
+    e.oferta={id=tostring(redis.call('INCR',p..'contador:ofertas')),conductor=e.oferta.conductor,autor=uid,importe=input.importe,creado=now,vence=deadline,estado='pendiente',general=true}
+    writeOffer(e); event(j,'pendiente','pendiente',action,e.oferta.id)
+  end
 elseif action=='contraofertar' or action=='aceptar-oferta' or action=='rechazar-oferta' then
   if j.estado~='pendiente' then return fail('ESTADO') end
   local driver,e=nil,nil

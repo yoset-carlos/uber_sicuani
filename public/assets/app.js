@@ -47,6 +47,7 @@ const state = {
   trip: null,
   pending: [],
   reviews: [],
+  driverRanking: [],
   history: [],
   points: { origen: null, destino: null },
   selecting: null,
@@ -397,6 +398,11 @@ function saveDraft() {
     /* Private browser storage may be unavailable. */
   }
 }
+function clearDraft() {
+  state.points = { origen: null, destino: null };
+  state.selecting = null;
+  saveDraft();
+}
 function restoreDraft() {
   state.points = { origen: null, destino: null };
   try {
@@ -557,7 +563,7 @@ const goodTags = ["Puntual", "Amable", "Auto limpio", "Buena conducción"];
 const badTags = ["Llegó tarde", "Manejo brusco", "Auto sucio", "Otro"];
 const vehicleText = (c) => [`${c.marca || ""} ${c.modelo || ""}`.trim(), c.color].filter(Boolean).join(" · ");
 const tripsText = (c) => `${c.viajes ?? 0} ${c.viajes === 1 ? "viaje" : "viajes"}`;
-const ratingText = (c) => (c.promedio ? `<span class="rating-inline">${svg("star", "filled")}${String(c.promedio).replace(".", ",")}</span>` : "");
+const ratingText = (c) => c.calificaciones ? `<span class="rating-inline">${svg("star", "filled")} ${String(c.promedio).replace(".", ",")} de 5 · ${c.calificaciones} ${c.calificaciones === 1 ? "calificación" : "calificaciones"}</span>` : `<span class="rating-inline">Sin calificaciones</span>`;
 function storageGet(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
@@ -706,10 +712,10 @@ function offerCard(offer, { best = false, featured = false, selected = false } =
   const body = `<img class="offer-car" src="/assets/car-offer.png" alt="" width="${featured ? 84 : 72}" height="${featured ? 42 : 36}">
     <span class="offer-main"><span class="offer-name">${esc(c.nombre)}</span><span class="offer-vehicle">${esc(vehicleText(c))}${featured ? "" : ` · ${esc(c.placa)}`}</span>
       ${featured ? `<span class="offer-tags"><span class="plate small-plate">${esc(c.placa)}</span>${best ? chip("Mejor precio", "green") : ""}${own ? chip("Tu contraoferta", "purple") : ""}</span>` : own ? `<span class="offer-tags">${chip("Tu contraoferta", "purple")}</span>` : ""}</span>
-    <span class="offer-side"><span class="offer-price">${money(offer.importe)}</span>${featured ? `<span class="offer-meta">${tripsText(c)}${ratingText(c)}</span>` : ""}<span class="offer-meta">Vence <span class="countdown" data-deadline="${offer.vence}"></span></span></span>`;
+    <span class="offer-side"><span class="offer-price">${money(offer.importe)}</span><span class="offer-meta">${featured ? tripsText(c) : ""}${ratingText(c)}</span><span class="offer-meta">Vence <span class="countdown" data-deadline="${offer.vence}"></span></span></span>`;
   if (own)
     return `<div class="offer ${featured ? "featured" : ""} own" aria-label="Tu contraoferta a ${esc(c.nombre)}, esperando su respuesta">${body}</div>`;
-  return `<button type="button" class="offer ${featured ? "featured" : ""}" data-select-offer="${id}" aria-pressed="${selected}" aria-label="${esc(c.nombre)}, ${esc(vehicleText(c))}, ${money(offer.importe)}">${body}</button>`;
+  return `<button type="button" class="offer ${featured ? "featured" : ""}" data-select-offer="${id}" aria-pressed="${selected}" aria-label="${esc(c.nombre)}, ${esc(vehicleText(c))}, ${money(offer.importe)}, ${c.calificaciones ? `${c.promedio} de 5 estrellas, ${c.calificaciones} calificaciones` : "sin calificaciones"}">${body}</button>`;
 }
 function passengerOffers(j) {
   const offers = j.ofertas || [];
@@ -727,6 +733,7 @@ function passengerOffers(j) {
   html += `<section class="offer-group" aria-labelledby="best-heading"><h2 class="section-label" id="best-heading">Recomendada</h2>${offerCard(best, { best: choosable.length > 1 && best === choosable[0], featured: true, selected: best === selected })}</section>`;
   if (others.length)
     html += `<section class="offer-group" aria-labelledby="others-heading"><h2 class="section-label" id="others-heading">Otras propuestas</h2>${others.map((o) => offerCard(o, { selected: o === selected })).join("")}</section>`;
+  html += `<form id="bulk-counteroffer-form" class="form-grid"><div class="field"><label for="bulk-amount">Tu precio para todos los choferes</label><input id="bulk-amount" name="importe" type="number" required min="1" max="1000" step="0.01" placeholder="S/ 0.00" inputmode="decimal"></div><p class="hint">Se enviará a las propuestas actuales. El primer chofer que acepte quedará asignado.</p><p class="error-text" role="alert" hidden></p><button type="submit" class="secondary" data-change>Enviar contraoferta a todos</button></form>`;
   if (!selected)
     return html + `<p class="hint" role="status">Esperando la respuesta del chofer a tu contraoferta. Las nuevas propuestas aparecerán aquí.</p>`;
   const sid = esc(selected.id);
@@ -1007,7 +1014,8 @@ function practiceView() {
 }
 function adminView() {
   const cards = state.reviews.map((u) => `<article class="review-card"><div class="row between"><strong>${esc(u.nombre)}</strong><span class="review-status">${u.revision_estado === "rechazado" ? "Rechazado" : "Pendiente"}</span></div><p class="small muted">@${esc(u.usuario)} · ${esc(u.telefono)}</p><p>${esc(u.marca)} ${esc(u.modelo)} · ${esc(u.color)} · ${esc(u.placa)}</p>${u.revision_motivo ? `<p class="small">Motivo anterior: ${esc(u.revision_motivo)}</p>` : ""}<form class="review-form form-grid" data-id="${esc(u.id)}"><div class="field"><label for="review-reason-${esc(u.id)}">Motivo de rechazo</label><textarea id="review-reason-${esc(u.id)}" name="motivo" maxlength="500" placeholder="Escribe el motivo si rechazas la solicitud"></textarea></div><p class="error-text" role="alert" hidden></p><div class="review-actions"><button class="primary" type="submit" name="decision" value="aprobar">Aprobar</button>${u.revision_estado === "rechazado" ? "" : '<button class="secondary" type="submit" name="decision" value="rechazar">Rechazar</button>'}</div></form></article>`).join("");
-  return `<div class="stack"><div><p class="eyebrow">Administración</p><h1>Solicitudes de choferes</h1><p class="muted">Revisa los datos antes de tomar una decisión.</p></div>${cards || '<div class="empty-state"><h3>No hay solicitudes por revisar</h3><p class="muted">Las solicitudes nuevas aparecerán aquí.</p></div>'}</div>`;
+  const ranking = state.driverRanking.map((u) => `<article class="review-card"><strong>${esc(u.nombre)}</strong><p class="small">${ratingText(u)} · ${tripsText(u)}</p></article>`).join("");
+  return `<div class="stack"><div><p class="eyebrow">Administración</p><h1>Solicitudes de choferes</h1><p class="muted">Revisa los datos antes de tomar una decisión.</p></div>${cards || '<div class="empty-state"><h3>No hay solicitudes por revisar</h3><p class="muted">Las solicitudes nuevas aparecerán aquí.</p></div>'}<section class="stack" aria-labelledby="ranking-heading"><h2 id="ranking-heading">Calificaciones de choferes</h2><p class="muted">Ordenados de mayor a menor calificación.</p>${ranking || '<p class="muted">Todavía no hay choferes registrados.</p>'}</section></div>`;
 }
 function currentScreen() {
   if (!state.user) return `auth:${state.auth}`;
@@ -1062,6 +1070,7 @@ function render(force = false) {
     state.trip?.incidencias?.length,
     state.pending.map((j) => j.id),
     state.reviews,
+    state.driverRanking,
     state.history,
     state.practice,
     state.trip?.calificacion?.estrellas,
@@ -1171,7 +1180,7 @@ async function refreshData() {
   state.user = result.usuario;
   state.pending = result.pendientes;
   state.finished = result.finalizados;
-  if (state.user.rol === "administrador") state.reviews = await api("/admin/solicitudes");
+  if (state.user.rol === "administrador") [state.reviews, state.driverRanking] = await Promise.all([api("/admin/solicitudes"), api("/admin/conductores")]);
   const previous = state.trip?.id;
   if (result.viaje) state.trip = result.viaje;
   // A finished trip keeps refreshing until the driver registers the payment.
@@ -1575,13 +1584,7 @@ document.addEventListener("click", async (e) => {
       notice("Pago simulado registrado");
     }
     if (b.id === "new-trip") {
-      if (state.trip && state.user.rol === "pasajero") {
-        state.points = {
-          origen: state.trip.origen,
-          destino: state.trip.destino,
-        };
-        saveDraft();
-      }
+      if (state.user.rol === "pasajero") clearDraft();
       state.trip = null;
       state.selecting = null;
       render(true);
@@ -1751,7 +1754,7 @@ document.addEventListener("submit", async (e) => {
       state.pending = [];
       state.history = [];
       state.practice = null;
-      restoreDraft();
+      clearDraft();
       state.signature = "";
       await refresh();
       render();
@@ -1772,6 +1775,8 @@ document.addEventListener("submit", async (e) => {
       await mutate(`/viajes/${state.trip.id}/ofertar`, {
         importe: Math.round(Number(data.importe) * 100),
       });
+    if (form.id === "bulk-counteroffer-form")
+      await mutate(`/viajes/${state.trip.id}/contraofertar-todos`, { importe: Math.round(Number(data.importe) * 100) });
     if (form.id === "counteroffer-form" || form.classList.contains("offer-counteroffer"))
       await mutate(`/viajes/${state.trip.id}/contraofertar`, {
         importe: Math.round(Number(data.importe) * 100),

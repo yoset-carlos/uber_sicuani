@@ -75,6 +75,7 @@ try {
     if (str_starts_with($path,'/api/admin/')) {
         if ($u['rol']!=='administrador') throw new ApiError('PERMISO','Solo el administrador puede revisar solicitudes.',403);
         $reviews=new Uber\DriverReviews($store);
+        if ($method==='GET' && $path==='/api/admin/conductores') respond(['ok'=>true,'datos'=>$reviews->ranking()]);
         if ($method==='GET' && $path==='/api/admin/solicitudes') respond(['ok'=>true,'datos'=>$reviews->list()]);
         if ($method==='POST' && preg_match('#^/api/admin/solicitudes/([1-9]\d*)/(aprobar|rechazar)$#D',$path,$m)) {
             $reviews->decide($m[1],$m[2],(string)($body['motivo']??''),$uid);

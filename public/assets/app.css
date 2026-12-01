@@ -869,16 +869,17 @@ p {
   gap: 12px;
   min-height: 54px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #fff;
+  border: 1px solid #8995a4;
   padding: 6px 14px;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.route-field:focus-within {
-  background: rgba(255, 255, 255, 0.95);
+.route-field:focus-within,
+.route-field:has(.point-button[aria-pressed="true"]) {
+  background: #fff;
   border-color: var(--purple);
-  box-shadow: 0 4px 16px rgba(110, 80, 220, 0.14);
+  box-shadow: 0 0 0 2px rgba(110, 80, 220, 0.25);
 }
 
 .route-field input {
@@ -897,8 +898,13 @@ p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--muted);
+  color: #485469;
   display: block;
+}
+
+.route-field input::placeholder {
+  color: #596579;
+  opacity: 1;
 }
 
 .route-symbol {

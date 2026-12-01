@@ -6,6 +6,7 @@ final class Journeys
     public function __construct(public readonly Store $store) {}
     private function execute(string $uid,string $action,string $id,array $body=[],string $nonce=''): string
     {
+        if ($action==='contraofertar-todos' && $id!=='' && ($this->raw($id)['version']??1)!==2) throw new ApiError('ESTADO','Esta opción no está disponible para este viaje.',409);
         $multi=$action==='crear' || ($id!=='' && ($this->raw($id)['version']??1)===2);
         $result=$this->store->run($multi?'journey-multi':'journey',[$uid,$action,$id,json_encode($body,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),$nonce]);
         if ($result[0]==='ok') return $result[1];
@@ -111,7 +112,7 @@ final class Journeys
                 $body[$point]=['lat'=>$lat,'lng'=>$lng,'nombre'=>$label];
             }
             if ($body['origen']['lat']===$body['destino']['lat'] && $body['origen']['lng']===$body['destino']['lng']) throw new ApiError('PUNTOS_IGUALES','El origen y el destino deben ser diferentes.',422);
-        } elseif (in_array($action,['ofertar','contraofertar'],true)) {
+        } elseif (in_array($action,['ofertar','contraofertar','contraofertar-todos'],true)) {
             $cents=$input['importe']??null;
             if (!is_int($cents) || $cents<100 || $cents>100000) throw new ApiError('PRECIO_INVALIDO','Ingresa un precio entre S/ 1.00 y S/ 1,000.00.',422);
             $body=['importe'=>$cents];

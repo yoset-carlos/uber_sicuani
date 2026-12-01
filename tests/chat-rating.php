@@ -71,6 +71,8 @@ try {
  $ratings->rate($p,$id2,['estrellas'=>2],nonce());
  check($journeys->get($p,$id2)['calificacion']['etiquetas']===[],'Sin etiquetas se devuelve una lista vacía');
  check(Ratings::stats($store,$d1)['promedio']===3.0,'El promedio combina varias calificaciones');
+ $ranking=(new Uber\DriverReviews($store))->ranking();
+ check($ranking[0]['id']===$d1 && $ranking[0]['promedio']===3.0 && end($ranking)['promedio']===null,'El ranking ordena por promedio y deja al final a los conductores sin calificaciones');
  echo "OK: $count verificaciones de chat y calificación".PHP_EOL;
 } finally {
  $keys=[];$cursor='0';
