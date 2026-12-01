@@ -2146,7 +2146,7 @@ button .ico.filled { fill: currentColor; }
   transform: translateX(-50%);
   z-index: 700;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   width: min(440px, calc(100vw - 520px));
   min-width: 360px;
@@ -2183,7 +2183,7 @@ button .ico.filled { fill: currentColor; }
 .tab[aria-current="page"] { color: #2F3FD0; }
 .tab[aria-current="page"] .pill { opacity: 1; }
 .tab:hover { color: var(--ink); }
-body[data-view="admin"] .tabbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-view="admin"] .tabbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .topbar, .route-card { display: none; }
 
@@ -2691,10 +2691,3 @@ body[data-view="chat"] .map-wrap { visibility: hidden; }
 .review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .review-actions button:only-child { grid-column: 1 / -1; }
 @media (max-width: 380px) { .review-card { padding: 16px; } .review-header { flex-wrap: wrap; } .review-actions { grid-template-columns: 1fr; } }
-
-/* La guía conserva disponible la navegación principal. */
-#guide-frame { position: fixed; inset: 65px 0 0; width: 100%; height: calc(100% - 65px); border: 0; z-index: 690; background: #f4e7ff; }
-#guide-frame[hidden] { display: none; }
-@media (max-width: 800px) {
-  #guide-frame { inset: 0; height: 100%; }
-}
